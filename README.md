@@ -33,6 +33,7 @@ dashboard, and uses semantic-commit prefixes. On top of that:
 | `labels` | `dependencies` | uniform triage label |
 | `automergeStrategy` | `squash` | one tidy commit per update |
 | `postUpdateOptions` | `gomodTidy`, `gomodUpdateImportPaths` | keep `go.mod`/`go.sum` clean on Go bumps |
+| `constraints.npm` | `^11` | Renovate's npm 12 refuses remote tarballs (`EALLOWREMOTE` on `@parcel/watcher-wasm`), so web/admin lockfile updates failed and PRs shipped with only `package.json` (web#527, admin#218). Affects only the npm Renovate runs, not CI or images. Lift once npm 12 lockfile updates succeed. |
 | `pre-commit` manager | enabled | Renovate keeps `.pre-commit-config.yaml` current |
 | `kubernetes` manager | matches `k8s/**/*.ya?ml` | manifests get image/chart updates |
 | `customManagers` (regex) | `node-version:` input to claude-config `ci-npm.yml` | caller CI Node major moves in the same PR as the Dockerfile `node` bump |
