@@ -46,6 +46,25 @@ dashboard, and uses semantic-commit prefixes. On top of that:
   explicitly never automerge.
 - **Go modules**: non-major updates grouped into one PR (`go modules (non-major)`).
 
+### The weekly Terraform batch
+
+Only for `ambix-ai/infrastructure`, where a person applies every change. Every Monday (before
+09:00 UTC) Renovate opens **one PR** (branch `renovate/terraform-weekly`) with every Terraform
+provider and the Traefik chart. A new major gets a PR of its own. Everything else comes as before,
+Argo CD included: ADR-0027 wants its security updates out within days.
+
+**An urgent Traefik fix does not come by itself.** Renovate gets no security alerts for Helm
+charts, so it can't tell such a bump from any other. Follow Traefik's advisories: on
+[traefik/traefik](https://github.com/traefik/traefik), *Watch → Custom → Security alerts*.
+When one affects us, don't wait for the batch:
+
+- **Only Traefik, the normal way:** change the chart's `version` in
+  `modules/frostmoln-cluster-baseline/main.tf` in a PR of your own. The chart can come days after
+  Traefik itself; until then, set `image.tag` in the same file, and remove it with the next chart.
+  Renovate leaves Traefik out of the batch once `main` has the newest version.
+- **The whole batch now:** tick it under *Awaiting Schedule* in the repo's Dependency Dashboard
+  issue. It only has versions that are at least 3 days old.
+
 ## Overriding per repo
 
 `extends` is just the base — add fields after it to override locally:

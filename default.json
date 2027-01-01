@@ -115,6 +115,41 @@
         "@graphql-codegen/**"
       ],
       "groupName": "graphql stack"
+    },
+    {
+      "description": "Terraform is applied by a person, so batch what causes most applies in the infrastructure repo: every provider and the Traefik chart, in one PR a week. Majors get a PR of their own. Argo CD is left out on purpose (ADR-0027: its security updates go out within days), and so is every other chart. Renovate can't tell when a Helm chart bump is a security fix, so urgent ones don't come by themselves: see 'The weekly Terraform batch' in the README. matchRepositories keeps other repos out, also ones that add Terraform later.",
+      "matchRepositories": [
+        "ambix-ai/infrastructure"
+      ],
+      "matchManagers": [
+        "terraform"
+      ],
+      "matchDepTypes": [
+        "required_provider"
+      ],
+      "groupName": "terraform weekly",
+      "schedule": [
+        "before 9am on monday"
+      ]
+    },
+    {
+      "description": "The Traefik chart, in the same weekly PR as the providers above.",
+      "matchRepositories": [
+        "ambix-ai/infrastructure"
+      ],
+      "matchManagers": [
+        "terraform"
+      ],
+      "matchDepTypes": [
+        "helm_release"
+      ],
+      "matchPackageNames": [
+        "traefik"
+      ],
+      "groupName": "terraform weekly",
+      "schedule": [
+        "before 9am on monday"
+      ]
     }
   ]
 }
