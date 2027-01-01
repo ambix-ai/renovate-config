@@ -46,13 +46,12 @@ dashboard, and uses semantic-commit prefixes. On top of that:
   explicitly never automerge.
 - **Go modules**: non-major updates grouped into one PR (`go modules (non-major)`).
 
-### The monthly Terraform batch
+### The weekly Terraform batch
 
-Only for `ambix-ai/infrastructure`, where a person applies every change. On the first of
-each month (before 09:00 UTC) Renovate opens **one PR** (branch `renovate/terraform-monthly`)
-with every Terraform provider and the Traefik chart. A new major gets a PR of its own, and the weekly
-lock file refresh is monthly there too. Everything else comes as before, Argo CD included:
-ADR-0027 wants its security updates out within days.
+Only for `ambix-ai/infrastructure`, where a person applies every change. Every Monday (before
+09:00 UTC) Renovate opens **one PR** (branch `renovate/terraform-weekly`) with every Terraform
+provider and the Traefik chart. A new major gets a PR of its own. Everything else comes as before,
+Argo CD included: ADR-0027 wants its security updates out within days.
 
 **An urgent Traefik fix does not come by itself.** Renovate gets no security alerts for Helm
 charts, so it can't tell such a bump from any other. Follow Traefik's advisories: on

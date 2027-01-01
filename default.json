@@ -117,7 +117,7 @@
       "groupName": "graphql stack"
     },
     {
-      "description": "Terraform is applied by a person, so batch what causes most applies in the infrastructure repo: every provider and the Traefik chart, in one PR a month. Majors get a PR of their own. Argo CD is left out on purpose (ADR-0027: its security updates go out within days), and so is every other chart. Renovate can't tell when a Helm chart bump is a security fix, so urgent ones don't come by themselves: see 'The monthly Terraform batch' in the README. matchRepositories keeps other repos out, also ones that add Terraform later.",
+      "description": "Terraform is applied by a person, so batch what causes most applies in the infrastructure repo: every provider and the Traefik chart, in one PR a week. Majors get a PR of their own. Argo CD is left out on purpose (ADR-0027: its security updates go out within days), and so is every other chart. Renovate can't tell when a Helm chart bump is a security fix, so urgent ones don't come by themselves: see 'The weekly Terraform batch' in the README. matchRepositories keeps other repos out, also ones that add Terraform later.",
       "matchRepositories": [
         "ambix-ai/infrastructure"
       ],
@@ -127,13 +127,13 @@
       "matchDepTypes": [
         "required_provider"
       ],
-      "groupName": "terraform monthly",
+      "groupName": "terraform weekly",
       "schedule": [
-        "before 9am on the first day of the month"
+        "before 9am on monday"
       ]
     },
     {
-      "description": "The Traefik chart, in the same monthly PR as the providers above.",
+      "description": "The Traefik chart, in the same weekly PR as the providers above.",
       "matchRepositories": [
         "ambix-ai/infrastructure"
       ],
@@ -146,21 +146,9 @@
       "matchPackageNames": [
         "traefik"
       ],
-      "groupName": "terraform monthly",
+      "groupName": "terraform weekly",
       "schedule": [
-        "before 9am on the first day of the month"
-      ]
-    },
-    {
-      "description": "config:best-practices refreshes lock files every week, which for Terraform is one more provider PR (zitadel has a version range). Monthly here too.",
-      "matchRepositories": [
-        "ambix-ai/infrastructure"
-      ],
-      "matchUpdateTypes": [
-        "lockFileMaintenance"
-      ],
-      "schedule": [
-        "before 9am on the first day of the month"
+        "before 9am on monday"
       ]
     }
   ]
